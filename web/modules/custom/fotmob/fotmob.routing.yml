@@ -1,0 +1,8 @@
+fotmob.example:
+  path: '/fotmob/example'
+  defaults:
+    _title: 'Example'
+    _controller: '\Drupal\fotmob\Controller\FotmobController::build'
+  requirements:
+    _permission: 'access content'
+
