@@ -42,7 +42,6 @@ class FotmobController extends ControllerBase
      */
     public function build()
     {
-
         // Récupération de la date.
         $date = \Drupal::request()->get('date');
         $date = $date ?? date('Ymd');
@@ -51,6 +50,11 @@ class FotmobController extends ControllerBase
         $data = $this->fotmobService->getMatchesByDate($date);
 
         $leagues = $data['leagues'];
+
+        $build['date'] = [
+            '#type' => 'date',
+            '#value' => date('Y-m-d',strtotime($date)),
+        ];
 
         foreach ($leagues as $league) {
             $header = [
@@ -67,6 +71,8 @@ class FotmobController extends ControllerBase
                 '#rows' => $rows ?? [],
             ];
         }
+
+        $build['#attached']['library'][] = 'fotmob/fotmob';
 
         return $build;
     }
