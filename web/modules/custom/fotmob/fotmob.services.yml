@@ -1,4 +1,0 @@
-services:
-  fotmob.service:
-    class: Drupal\fotmob\FotmobService
-    arguments: ['@current_user', '@http_client']

@@ -1,0 +1,8 @@
+fotmob.example:
+  path: '/fotmob'
+  defaults:
+    _title: 'Accueil Footballwatched'
+    _controller: '\Drupal\fotmob_data\Controller\FotmobController::build'
+  requirements:
+    _permission: 'access content'
+

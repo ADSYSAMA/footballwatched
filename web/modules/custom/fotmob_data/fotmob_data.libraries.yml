@@ -1,0 +1,8 @@
+fotmob_data:
+  css:
+    component:
+      css/fotmob_data.css: { }
+  js:
+    js/fotmob_data.js: {}
+  dependencies:
+    - core/jquery

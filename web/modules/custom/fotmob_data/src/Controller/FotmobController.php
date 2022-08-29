@@ -1,19 +1,19 @@
 <?php
 
-namespace Drupal\fotmob\Controller;
+namespace Drupal\fotmob_data\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
-use Drupal\fotmob\FotmobService;
+use Drupal\fotmob_data\FotmobService;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
- * Returns responses for fotmob routes.
+ * Returns responses for fotmob_data routes.
  */
 class FotmobController extends ControllerBase
 {
 
     /**
-     * The fotmob service.
+     * The fotmob_data service.
      *
      * @var FotmobService
      */
@@ -33,7 +33,7 @@ class FotmobController extends ControllerBase
     public static function create(ContainerInterface $container)
     {
         return new static(
-            $container->get('fotmob.service')
+            $container->get('fotmob_data.service')
         );
     }
 
@@ -51,28 +51,32 @@ class FotmobController extends ControllerBase
 
         $leagues = $data['leagues'];
 
-        $build['date'] = [
+        // Champ date exposée.
+        $build['#date'] = [
             '#type' => 'date',
-            '#value' => date('Y-m-d',strtotime($date)),
+            '#name' => 'date',
+            '#value' => date('Y-m-d', strtotime($date)),
         ];
 
-        foreach ($leagues as $league) {
-            $header = [
-                $league['primaryId'] => $league['name'],
-            ];
+        // Construction tableau par league.
+        foreach ($leagues as &$league) {
+            $header = [];
             foreach ($league['matches'] as $match) {
                 $rows[] = [
                     sprintf('%s - %s', $match['home']['longName'], $match['away']['longName'])
                 ];
             }
-            $build[] = [
+            $league['table'] = [
                 '#type' => 'table',
                 '#header' => $header ?? [],
                 '#rows' => $rows ?? [],
             ];
         }
 
-        $build['#attached']['library'][] = 'fotmob/fotmob';
+        $build['#theme'] = 'fotmob_home';
+        $build['#leagues'] = $leagues ?? [];
+
+        $build['#attached']['library'][] = 'fotmob_data/fotmob_data';
 
         return $build;
     }

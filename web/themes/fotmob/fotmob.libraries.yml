@@ -1,0 +1,9 @@
+# Main theme library.
+global:
+  css:
+    theme:
+      css/style.css: {}
+      //cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css: { external: true, minified: true }
+  js:
+    js/fotmob.js: {}
+    //cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/js/bootstrap.bundle.min.js: { external: true, minified: true }

@@ -1,0 +1,22 @@
+uuid: 998821af-38af-4e64-98c6-38d5ff17dbda
+langcode: fr
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - fotmob
+_core:
+  default_config_hash: a0Yyx1GeyKarZ4T_yXQBR_ZFKnXiFLtxAb6gWLd8nr0
+id: fotmob_content
+theme: fotmob
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

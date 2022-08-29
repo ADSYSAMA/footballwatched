@@ -1,0 +1,28 @@
+{{ date }}
+
+<div class="accordion" id="accordionLeagues">
+    {% for league in leagues %}
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="heading{{ loop.index }}">
+                <button class="accordion-button"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#collapse{{ loop.index }}"
+                        aria-expanded="true"
+                        aria-controls="collapse{{ loop.index }}"
+                >
+                    {{ league.name }}
+                </button>
+                <div id="collapse{{ loop.index }}"
+                     class="accordion-collapse collapse"
+                     aria-labelledby="heading{{ loop.index }}"
+                     data-bs-parent="#accordionLeagues"
+                >
+                    <div class="accordion-body">
+                        {{ league.table }}
+                    </div>
+                </div>
+            </h2>
+        </div>
+    {% endfor %}
+</div>

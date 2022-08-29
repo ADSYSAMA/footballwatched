@@ -1,0 +1,22 @@
+uuid: 942a98b6-2626-45e0-94ed-f652f2d9a7c2
+langcode: fr
+status: true
+dependencies:
+  theme:
+    - fotmob
+_core:
+  default_config_hash: ACjBZI5shAMiiUpsz-inLYVXDqNNXRnSzAWV3kV_8Hw
+id: fotmob_primary_local_tasks
+theme: fotmob
+region: header
+weight: 0
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Primary tabs'
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: false
+visibility: {  }

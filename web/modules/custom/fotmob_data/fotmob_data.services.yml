@@ -1,0 +1,4 @@
+services:
+  fotmob_data.service:
+    class: Drupal\fotmob_data\FotmobService
+    arguments: ['@current_user', '@http_client']

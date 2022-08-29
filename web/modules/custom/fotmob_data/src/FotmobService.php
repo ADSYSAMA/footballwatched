@@ -1,6 +1,6 @@
 <?php
 
-namespace Drupal\fotmob;
+namespace Drupal\fotmob_data;
 
 use Drupal\Component\Render\MarkupInterface;
 use Drupal\Core\Session\AccountInterface;
@@ -9,7 +9,7 @@ use GuzzleHttp\Exception\GuzzleException;
 
 /**
  * Class CustomService
- * @package Drupal\fotmob\Services
+ * @package Drupal\fotmob_data\Services
  */
 class FotmobService
 {
