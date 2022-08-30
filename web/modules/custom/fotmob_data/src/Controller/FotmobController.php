@@ -58,23 +58,8 @@ class FotmobController extends ControllerBase
             '#value' => date('Y-m-d', strtotime($date)),
         ];
 
-        // Construction tableau par league.
-        foreach ($leagues as &$league) {
-            $header = [];
-            foreach ($league['matches'] as $match) {
-                $rows[] = [
-                    sprintf('%s - %s', $match['home']['longName'], $match['away']['longName'])
-                ];
-            }
-            $league['table'] = [
-                '#type' => 'table',
-                '#header' => $header ?? [],
-                '#rows' => $rows ?? [],
-            ];
-        }
-
         $build['#theme'] = 'fotmob_home';
-        $build['#leagues'] = $leagues ?? [];
+        $build['#leagues'] = $leagues;
 
         $build['#attached']['library'][] = 'fotmob_data/fotmob_data';
 

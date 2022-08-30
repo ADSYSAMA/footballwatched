@@ -19,7 +19,32 @@
                      data-bs-parent="#accordionLeagues"
                 >
                     <div class="accordion-body">
-                        {{ league.table }}
+                        {% for match in league.matches %}
+                            <div class="d-flex justify-content-between align-items-center py-2">
+                                <span class="flex-equal">
+                                    {% if match.status.ongoing %}
+                                        {{ match.status.liveTime.short }}
+                                    {% else %}
+                                        {{ match.status.reason.short }}
+                                    {% endif %}
+                                </span>
+                                <div class="d-flex flex-column flex-equal">
+                                    <span>{{ match.home.name }}</span>
+                                    <span>{{ match.away.name }}</span>
+                                </div>
+                                <div class="d-flex flex-column flex-equal">
+                                    <span>{{ match.home.score }}</span>
+                                    <span>{{ match.away.score }}</span>
+                                </div>
+                                <select name="" id="">
+                                    <option value="pasvu">pas vu</option>
+                                    <option value="entier">entier</option>
+                                    <option value="partiellement">vu partiellement</option>
+                                    <option value="resume">vu le résumé</option>
+                                    <option value="stade">vu au stade</option>
+                                </select>
+                            </div>
+                        {% endfor %}
                     </div>
                 </div>
             </h2>
