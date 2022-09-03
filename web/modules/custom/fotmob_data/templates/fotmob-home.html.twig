@@ -1,9 +1,12 @@
-{{ date }}
+<div class="d-flex justify-content-evenly">
+    {{ date }}
+    {{ search }}
+</div>
 
 <div class="accordion" id="accordionLeagues">
     {% for league in leagues %}
         <div class="accordion-item">
-            <h2 class="accordion-header" id="heading{{ loop.index }}">
+            <div class="accordion-header" id="heading{{ loop.index }}">
                 <button class="accordion-button"
                         type="button"
                         data-bs-toggle="collapse"
@@ -22,32 +25,44 @@
                         {% for match in league.matches %}
                             <div class="d-flex justify-content-between align-items-center py-2">
                                 <span class="flex-equal">
-                                    {% if match.status.ongoing %}
+                                    {% if not match.status.started %}
+                                        {{ match.status.startTimeStr }}
+                                    {% elseif match.status.ongoing %}
                                         {{ match.status.liveTime.short }}
                                     {% else %}
                                         {{ match.status.reason.short }}
                                     {% endif %}
                                 </span>
                                 <div class="d-flex flex-column flex-equal">
-                                    <span>{{ match.home.name }}</span>
-                                    <span>{{ match.away.name }}</span>
+                                    <div>
+                                        <img src="https://images.fotmob.com/image_resources/logo/teamlogo/{{ match.home.id }}_xsmall.png"
+                                             alt="{{ match.home.name }}"
+                                             width="25"
+                                             height="25"
+                                        >
+                                        <span>{{ match.home.name }}</span>
+                                    </div>
+                                    <div>
+                                        <img src="https://images.fotmob.com/image_resources/logo/teamlogo/{{ match.away.id }}_xsmall.png"
+                                             alt="{{ match.away.name }}"
+                                             width="25"
+                                             height="25"
+                                        >
+                                        <span>{{ match.away.name }}</span>
+                                    </div>
                                 </div>
                                 <div class="d-flex flex-column flex-equal">
-                                    <span>{{ match.home.score }}</span>
-                                    <span>{{ match.away.score }}</span>
+                                    {% if match.status.started %}
+                                        <span>{{ match.home.score }}</span>
+                                        <span>{{ match.away.score }}</span>
+                                    {% endif %}
                                 </div>
-                                <select name="" id="">
-                                    <option value="pasvu">pas vu</option>
-                                    <option value="entier">entier</option>
-                                    <option value="partiellement">vu partiellement</option>
-                                    <option value="resume">vu le résumé</option>
-                                    <option value="stade">vu au stade</option>
-                                </select>
+                                {{ select_watched }}
                             </div>
                         {% endfor %}
                     </div>
                 </div>
-            </h2>
+            </div>
         </div>
     {% endfor %}
 </div>

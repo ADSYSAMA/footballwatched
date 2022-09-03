@@ -19,6 +19,8 @@ function fotmob_data_theme($existing, $type, $theme, $path)
             'variables' => [
                 'leagues' => NULL,
                 'date' => NULL,
+                'select_watched' => NULL,
+                'search' => NULL,
             ],
         ],
     ];

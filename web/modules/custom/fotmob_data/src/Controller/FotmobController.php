@@ -58,10 +58,31 @@ class FotmobController extends ControllerBase
             '#value' => date('Y-m-d', strtotime($date)),
         ];
 
+        $build['#search'] = [
+            '#type' => 'search',
+            '#attributes' => [
+                'placeholder' => 'Pays, championnat, équipe'
+            ],
+        ];
+
         $build['#theme'] = 'fotmob_home';
         $build['#leagues'] = $leagues;
 
         $build['#attached']['library'][] = 'fotmob_data/fotmob_data';
+
+        // Construction select watched.
+        $options = [
+            'pasvu' => 'Non regardé',
+            'entier' => 'Regardé en entier',
+            'partiellement' => 'Regardé à moitié / en coup d\'oeil',
+            'resume' => 'Regardé le résumé',
+            'stade' => 'Vu au stade',
+        ];
+
+        $build['#select_watched'] = [
+            '#type' => 'select',
+            '#options' => $options
+        ];
 
         return $build;
     }
